@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width,initial-scale=1">
+	<title>Chat UI</title>
+	<style>
+		:root{--bg:#0b0f14;--panel:#0f1720;--muted:#9aa4b2;--accent:#10a37f;--user:#175873}
+		html,body{height:100%;margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,Arial}
+		body{background:linear-gradient(180deg,#071023 0%,#08121a 100%);display:flex;align-items:center;justify-content:center;padding:24px}
+		.app{width:100%;max-width:900px;height:80vh;background:var(--panel);border-radius:12px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 10px 30px rgba(2,6,23,.6)}
+		header{padding:16px 20px;border-bottom:1px solid rgba(255,255,255,.03);display:flex;align-items:center;gap:12px}
+		header h1{color:#e6eef6;font-size:16px;margin:0}
+		header p{color:var(--muted);margin:0;font-size:13px}
+		.messages{flex:1;padding:18px;overflow:auto;display:flex;flex-direction:column;gap:12px;background:linear-gradient(180deg,transparent,#03101a)}
+		.msg{max-width:80%;padding:12px 14px;border-radius:12px;color:#eaf2f7;line-height:1.4;white-space:pre-wrap}
+		.msg.assistant{background:linear-gradient(180deg,#0f2130,#0b1821);align-self:flex-start;border:1px solid rgba(255,255,255,.03)}
+		.msg.user{background:linear-gradient(180deg,#0e2b3b,#083141);align-self:flex-end;border:1px solid rgba(255,255,255,.02)}
+		.meta{font-size:12px;color:var(--muted);margin-bottom:6px}
+		.composer{display:flex;padding:12px;border-top:1px solid rgba(255,255,255,.03);gap:8px}
+		.composer textarea{flex:1;resize:none;border-radius:8px;padding:10px;background:#071823;color:#eaf2f7;border:1px solid rgba(255,255,255,.03);min-height:48px;max-height:140px}
+		.composer button{background:var(--accent);color:white;padding:10px 14px;border-radius:8px;border:none;cursor:pointer}
+		.typing{font-style:italic;color:var(--muted)}
+		.mini{font-size:12px;color:var(--muted)}
+	</style>
+</head>
+<body>
+	<div class="app" role="main">
+		<header>
+			<div>
+				<h1>Simple Chat</h1>
+				<p class="mini">A lightweight ChatGPT-like UI (local simulation)</p>
+			</div>
+		</header>
+
+		<main class="messages" id="messages" aria-live="polite"></main>
+
+		<form class="composer" id="composer">
+			<textarea id="input" placeholder="Send a message..." aria-label="Message input"></textarea>
+			<button type="submit">Send</button>
+		</form>
+	</div>
+
+	<script src="script.js"></script>
+</body>
+</html>
+
